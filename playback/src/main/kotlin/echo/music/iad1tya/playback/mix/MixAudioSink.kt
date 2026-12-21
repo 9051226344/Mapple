@@ -336,7 +336,7 @@ class MixAudioSink(private val delegate: AudioSink, val engine: MixEngine) : For
   @Volatile private var joinOutputUs: Long? = null
 
   /** Arms [joinHeard] for the next hand-over. */
-  fun setSongGain(gain: Float, @Suppress("UNUSED_PARAMETER") presetOffsetMb: Int) {
+  fun setSongGain(gain: Float, @Suppress("UNUSED_PARAMETER") presetOffsetMb: Int = 0) {
         engine.setLevels(gain, gain)
     }
 

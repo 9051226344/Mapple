@@ -1,4 +1,4 @@
-package com.music.echo.playback
+package echo.music.iad1tya.playback
 
 import android.os.Bundle
 import androidx.media3.session.SessionCommand

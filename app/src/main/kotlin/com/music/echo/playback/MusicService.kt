@@ -352,7 +352,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
   private fun syncUsbDacVolume(volume: Int? = null, muted: Boolean? = null) {
     val multiplier = computeUsbDacVolumeMultiplier(volume, muted)
     currentUsbDacVolumeMultiplier = multiplier
-    usbDacSinks.forEach { it.setDeviceVolumeMultiplier(multiplier) }
+    usbDacSinks.forEach { it.setDeviceVolumeMultiplier(multiplier.toFloat()) }
   }
 
   private var crossfadeEnabled = false
@@ -6260,7 +6260,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
               },
             )
               .also {
-                it.setDeviceVolumeMultiplier(computeUsbDacVolumeMultiplier())
+                it.setDeviceVolumeMultiplier(computeUsbDacVolumeMultiplier().toFloat())
                 usbDacSinks.add(it)
               }
 
@@ -8295,7 +8295,6 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     if (staleAnalysesPruned || BeatAnalyzer.tracker == null) return
     staleAnalysesPruned = true
     // The songs known to be analyzed were, by the old measure.
-    analysisQueue.forgetReady()
     scope.launch(Dispatchers.IO) {
       val removed =
         runCatching { database.deleteBeatInfoBelow(BeatAnalyzer.TRACKED_VERSION) }
