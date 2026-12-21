@@ -644,7 +644,6 @@ object BlendRenderer {
       ) + "; fx ${plan.fx.name.lowercase()}" + (plan.crossmix?.let { "; style ${it.label}" } ?: "")
     val rideNote = if (rampIn > 0) "; tempo ridden over the %d beats before".format(benchRampBeats) else ""
     return mix(src, plan, tl, kT, lFrames, incOffset, curves, echoFrames, synced = true, stretch = r, residuals = residuals, beatMs = pIn, report = report + rideNote, rawEnd = kT - rampOut, outStart = src.outStartFrame + rampShift) to report + rideNote
-            nextLevel = src.outLevel,
   }
 
   /**
