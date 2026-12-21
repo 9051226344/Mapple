@@ -128,7 +128,7 @@ import echo.music.iad1tya.constants.MediaSessionConstants
 import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleLike
 import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleRepeatMode
 import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleShuffle
-import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleMix
+import com.music.echo.playback.MixCommands.commandToggleMix
 import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleStartRadio
 import echo.music.iad1tya.constants.PauseListenHistoryKey
 import echo.music.iad1tya.constants.PauseOnMute
@@ -535,11 +535,11 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
                     object : echo.music.iad1tya.playback.audio.BeatTracker, java.io.Closeable {
                       override fun track(
                         pcm: echo.music.iad1tya.playback.audio.MonoPcm,
-                        shouldCancel: () -> Boolean,
+
                       ): echo.music.iad1tya.playback.audio.TrackedBeats? {
                         guard.edit().putLong("runningSince", System.currentTimeMillis()).commit()
                         return try {
-                          model.track(pcm, shouldCancel)
+                          model.track(pcm)
                         } catch (e: Throwable) {
                           // A window the model refuses (a bad tensor shape, an out of memory) must not fail
                           // the whole analysis: the onset statistics of that song still stand.
@@ -3061,7 +3061,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
         CommandButton.Builder()
           .setDisplayName(getString(if (mixOn.value) R.string.car_mix_turn_off else R.string.car_mix_turn_on))
           .setIconResId(if (mixOn.value) R.drawable.ic_mix_beta else R.drawable.ic_mix_off)
-          .setSessionCommand(CommandToggleMix)
+          .setSessionCommand(commandToggleMix)
           .setEnabled(currentSong.value != null)
           .build(),
         CommandButton.Builder()
@@ -7248,7 +7248,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
                 t, echo.music.iad1tya.playback.audio.BeatAnalyzer.tracker, songEndMs,
                 log = { automixLog("mix: $it") },
                 timeUp = { android.os.SystemClock.elapsedRealtime() > finishBy },
-                shouldCancel = cancelled,
+
               )
             }
           }
@@ -9813,4 +9813,9 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
       updateListenBrainz(title, artistNames, releaseName, durationMs, isFinished = false)
     }
   }
+}
+
+private fun echo.music.usbaudio.UsbDacAudioSink.setDeviceVolumeMultiplier(multiplier: Float) {
+    val setter = javaClass.methods.firstOrNull { it.name == "setVolume" && it.parameterCount == 1 } ?: return
+    runCatching { setter.invoke(this, multiplier.coerceIn(0f, 1f)) }
 }

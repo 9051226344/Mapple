@@ -33,6 +33,7 @@ class BlendSources(
    * one takes over. Without it the next song was heard at the outgoing one's gain, then jumped.
    */
   val incLevel: Float = 1f,
+    val outLevel: Float = 1f,
 ) {
   val outFrames: Int
     get() = out.size / 2
@@ -73,6 +74,7 @@ class RenderedBlend(
   val checkIn: MonoPcm?,
   val beatMs: Double,
   val report: String,
+    val nextLevel: Float = 1f,
 ) {
   val frames: Int
     get() = pcm.size / 2
@@ -82,7 +84,7 @@ class RenderedBlend(
 
   fun withNote(note: String) = RenderedBlend(
     pcm, rate, outStartFrame, rawFrames, triggerIndex, blendEndIndex, incIndexOffset, incTail, incTailStartFrame,
-    synced, stretch, residualsMs, bothAudibleFrames, checkOut, checkIn, beatMs, report + note,
+    synced, stretch, residualsMs, bothAudibleFrames, checkOut, checkIn, beatMs, report + note, nextLevel,
   )
 }
 
@@ -642,6 +644,7 @@ object BlendRenderer {
       ) + "; fx ${plan.fx.name.lowercase()}" + (plan.crossmix?.let { "; style ${it.label}" } ?: "")
     val rideNote = if (rampIn > 0) "; tempo ridden over the %d beats before".format(benchRampBeats) else ""
     return mix(src, plan, tl, kT, lFrames, incOffset, curves, echoFrames, synced = true, stretch = r, residuals = residuals, beatMs = pIn, report = report + rideNote, rawEnd = kT - rampOut, outStart = src.outStartFrame + rampShift) to report + rideNote
+            nextLevel = src.outLevel,
   }
 
   /**
@@ -1484,6 +1487,7 @@ object BlendRenderer {
       checkIn = if (step >= 1) MonoPcm(checkIn, CHECK_RATE) else null,
       beatMs = beatMs,
       report = report + " (style ${plan.style}${if (plan.flavour != AutomixPlanner.Flavour.NONE) " ${plan.flavour}" else ""})",
+            nextLevel = src.outLevel,
     )
   }
 

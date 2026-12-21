@@ -38,6 +38,10 @@ class MixAudioSink(private val delegate: AudioSink, val engine: MixEngine) : For
   @Volatile var isMixFormat = false
     private set
 
+    @Volatile var pausedByUser: Boolean = false
+    @Volatile var onMixFormat: (() -> Unit)? = null
+    val hasJoined: Boolean get() = isMixFormat && engine.isActive
+
   /** The stream whose songs the engine treats as the outgoing one. */
   @Volatile private var outgoingStream = -1
   @Volatile private var handoverExpected = false
@@ -149,6 +153,7 @@ class MixAudioSink(private val delegate: AudioSink, val engine: MixEngine) : For
     if (!isMixFormat) {
       super.configure(MIX_FORMAT, 0, null)
       isMixFormat = true
+            onMixFormat?.invoke()
     }
   }
 
@@ -331,7 +336,15 @@ class MixAudioSink(private val delegate: AudioSink, val engine: MixEngine) : For
   @Volatile private var joinOutputUs: Long? = null
 
   /** Arms [joinHeard] for the next hand-over. */
-  fun clearJoin() {
+  fun setSongGain(gain: Float, @Suppress("UNUSED_PARAMETER") presetOffsetMb: Int) {
+        engine.setLevels(gain, gain)
+    }
+
+    fun setNextGain(gain: Float) {
+        engine.setLevels(gain, gain)
+    }
+
+    fun clearJoin() {
     joinOutputUs = null
   }
 

@@ -29,6 +29,9 @@ class AnalysisQueue(
     val lowBattery: Boolean = false,
     val dataSaver: Boolean = false,
     val metered: Boolean = false,
+        val plugged: Boolean = false,
+        val thermalThrottled: Boolean = false,
+        val memoryConstrained: Boolean = false,
   ) {
     /**
      * How many of the songs to come may be analyzed now: all of them, always. The Mix warns about
@@ -58,7 +61,14 @@ class AnalysisQueue(
   private var lastProgress: String? = null
 
   /** The songs still to come, in play order, the next one first. */
-  fun setUpcoming(ids: List<String>) {
+  @Synchronized
+    fun forgetReady(id: String) {
+        ready.remove(id)
+        tries.remove(id)
+        failedAt.remove(id)
+    }
+
+    fun setUpcoming(ids: List<String>) {
     val distinct = ids.distinct()
     if (distinct == upcoming) return
     upcoming = distinct
