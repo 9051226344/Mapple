@@ -388,7 +388,7 @@ constructor(
     when (customCommand.customAction) {
       MediaSessionConstants.ACTION_TOGGLE_LIKE -> toggleLike()
       MediaSessionConstants.ACTION_TOGGLE_START_RADIO -> toggleStartRadio()
-      MediaSessionConstants.ACTION_TOGGLE_MIX -> toggleMix()
+      MixCommands.ACTION_TOGGLE_MIX -> toggleMix()
       MediaSessionConstants.ACTION_TOGGLE_LIBRARY -> toggleLibrary()
       MediaSessionConstants.ACTION_TOGGLE_SHUFFLE ->
         session.player.shuffleModeEnabled = !session.player.shuffleModeEnabled
