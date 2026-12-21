@@ -21,6 +21,9 @@ class AnalysisQueue(
   private val log: (String) -> Unit = {},
   /** Time source: a failure cooldown is measured, and tested, on it. */
   private val now: () -> Long = { System.currentTimeMillis() },
+    private val paused: () -> Boolean = { false },
+    private val interTrackDelayMs: (Limits) -> Long = { 0L },
+    private val shouldCountFailure: (String) -> Boolean = { true },
 ) {
   data class Limits(
     val lowBattery: Boolean = false,
@@ -105,19 +108,21 @@ class AnalysisQueue(
       }
       if (ok) {
         ready += id
-      } else {
+      } else if (shouldCountFailure(id)) {
         tries[id] = (tries[id] ?: 0) + 1
         failedAt[id] = now()
+                    log("analysis queue: $id failed")
       }
-      if (!ok) log("analysis queue: $id failed (try ${tries[id]} of $MAX_TRIES)")
       progress()
+      val delayMs = interTrackDelayMs(limits())
+      if (delayMs > 0L) kotlinx.coroutines.delay(delayMs)
     }
   }
 
   /** The first song to come, within the limits, not analyzed yet and not given up on. */
   internal suspend fun nextToAnalyze(): String? {
     // A transition is being prepared or is running: the audio path has the phone to itself.
-    if (suspended || idle) return null
+    if (paused() || suspended || idle) return null
     val list = upcoming
     val allowed = list.take(limits().ahead)
     for (id in allowed) {
