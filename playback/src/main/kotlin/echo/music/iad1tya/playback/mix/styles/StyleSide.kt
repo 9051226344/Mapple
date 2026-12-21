@@ -3,7 +3,7 @@
  * Mochy-Music (2026) | Original work by © Mochy
  * GPL-3.0 License | Contributors: see git history
  *
- * Ported to Echo Music: the per-side DSP of YumaPlayer's CrossmixTransitionAudioProcessor (its
+ * Ported to Mapple Music: the per-side DSP of YumaPlayer's CrossmixTransitionAudioProcessor (its
  * Dsp, Svf and Reverb), for a blend rendered ahead: the side's samples come in already placed and
  * in time, so the beat lock, the clock calibration and the finishing glide are left out, and the
  * two sides' joint level is passed in rather than shared between two players.

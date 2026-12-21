@@ -1,6 +1,6 @@
-# Contributing to Echo Music
+# Contributing to Mapple Music
 
-Thank you for your interest in contributing to Echo Music! This document provides comprehensive guidelines and information for contributors.
+Thank you for your interest in contributing to Mapple Music! This document provides comprehensive guidelines and information for contributors.
 
 ## Table of Contents
 
@@ -65,8 +65,8 @@ We are committed to providing a welcoming and inspiring community for all. We pl
 1. Fork the repository on GitHub
 2. Clone your fork locally:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Echo-Music.git
-   cd Echo-Music
+   git clone https://github.com/YOUR_USERNAME/Mapple.git Mapple
+   cd Mapple
    ```
 3. Add the upstream repository:
    ```bash
@@ -107,7 +107,7 @@ If you want to test Firebase features:
 
 ## Handling Sensitive Information
 
-When contributing to Echo Music, it's crucial to handle sensitive information properly:
+When contributing to Mapple Music, it's crucial to handle sensitive information properly:
 
 ### Files That Should Never Be Committed
 
@@ -319,7 +319,7 @@ lyrics/         Lyrics orchestration
 models/         Shared data models
 playback/       Media3/ExoPlayer service, download manager, queueing, audio
 quicksettings/  Android quick settings tile
-recognition/    Music recognition (Echo Find) app-side logic
+recognition/    Music recognition (Mapple Find) app-side logic
 spotify/        Spotify API integration
 spotifyimport/  Import playlists/tracks from Spotify
 ui/
@@ -448,7 +448,7 @@ If you have questions about contributing:
 2. Create a new discussion
 3. Contact maintainers directly
 
-Thank you for contributing to Echo Music!
+Thank you for contributing to Mapple Music!
 
 ---
 <div align="center">

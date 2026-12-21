@@ -3,7 +3,7 @@
  * Mochy-Music (2026) | Original work by © Mochy
  * GPL-3.0 License | Contributors: see git history
  *
- * Ported to Echo Music (echo.music.dsp.audio).
+ * Ported to Mapple Music (echo.music.dsp.audio).
  */
 
 package echo.music.dsp.audio

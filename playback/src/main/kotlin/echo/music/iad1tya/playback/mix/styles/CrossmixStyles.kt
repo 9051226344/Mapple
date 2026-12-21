@@ -3,7 +3,7 @@
  * Mochy-Music (2026) | Original work by © Mochy
  * GPL-3.0 License | Contributors: see git history
  *
- * Ported to Echo Music: YumaPlayer's crossmix styles (CrossmixStyles.kt), unchanged but for the
+ * Ported to Mapple Music: YumaPlayer's crossmix styles (CrossmixStyles.kt), unchanged but for the
  * package; played by StyleSide in the pre-rendered blend.
  */
 
