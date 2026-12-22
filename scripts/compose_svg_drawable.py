@@ -14,10 +14,10 @@ import math
 def parse_length(value):
     if value is None:
         return None
-    match = re.search(r"[-+]?[0-9]*\.?[0-9]+", value)
+    match = re.fullmatch(r"\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)\s*(?:px)?\s*", value)
     if not match:
         return None
-    return float(match.group(0))
+    return float(match.group(1))
 
 
 def parse_viewbox(viewbox, width, height):
@@ -25,9 +25,17 @@ def parse_viewbox(viewbox, width, height):
         parts = [float(p) for p in viewbox.replace(",", " ").split()]
         if len(parts) != 4:
             raise ValueError(f"Invalid viewBox: {viewbox}")
+        if not all(math.isfinite(p) for p in parts):
+            raise ValueError(f"Invalid viewBox: {viewbox}")
+        if parts[2] <= 0 or parts[3] <= 0:
+            raise ValueError(f"Invalid viewBox dimensions: {viewbox}")
         return parts[0], parts[1], parts[2], parts[3]
     if width is None or height is None:
         raise ValueError("Missing viewBox and width/height")
+    if not math.isfinite(width) or not math.isfinite(height):
+        raise ValueError("Invalid width/height")
+    if width <= 0 or height <= 0:
+        raise ValueError("Width and height must be greater than zero")
     return 0.0, 0.0, float(width), float(height)
 
 
@@ -532,6 +540,8 @@ def transform_path_data(path_data, scale, translate_x, translate_y):
 
     def read_number():
         nonlocal index
+        if index >= len(tokens):
+            raise ValueError("Unexpected end of path data")
         value = float(tokens[index])
         index += 1
         return value
@@ -727,6 +737,15 @@ def transform_path_data(path_data, scale, translate_x, translate_y):
 
 
 def build_vector_xml(base, overlay, scale, gap_dp, smooth, sample_points, simplify_dp):
+    if not math.isfinite(scale) or scale <= 0:
+        raise ValueError("Scale must be a finite number greater than zero")
+    if not math.isfinite(gap_dp) or gap_dp < 0:
+        raise ValueError("Gap must be a finite number greater than or equal to zero")
+    if sample_points < 6:
+        raise ValueError("Sample points must be at least 6")
+    if not math.isfinite(simplify_dp) or simplify_dp < 0:
+        raise ValueError("Simplify tolerance must be a finite number greater than or equal to zero")
+
     width_dp = base["width"] or base["vb_width"]
     height_dp = base["height"] or base["vb_height"]
 
@@ -872,9 +891,7 @@ def build_vector_xml(base, overlay, scale, gap_dp, smooth, sample_points, simpli
                             base_shapes.append(poly)
 
                     if base_shapes:
-                        base_shape = base_shapes[0]
-                        for poly in base_shapes[1:]:
-                            base_shape = base_shape.symmetric_difference(poly)
+                        base_shape = tools["unary_union"](base_shapes)
                         base_cut = base_shape.difference(hole_shape)
                         if simplify > 0:
                             base_cut = base_cut.simplify(
@@ -978,6 +995,7 @@ def download_material_icon(icon_name, cache_dir=None):
     if cache_dir is None:
         cache_dir = tempfile.gettempdir()
 
+    os.makedirs(cache_dir, exist_ok=True)
     cache_path = os.path.join(cache_dir, f"{icon_name}_material_icon.svg")
 
     # Return cached file if it exists
@@ -1120,8 +1138,11 @@ def main():
     )
 
     args = parser.parse_args()
-    if args.scale <= 0:
-        parser.error("--scale must be > 0")
+    if not math.isfinite(args.scale) or args.scale <= 0:
+        parser.error("--scale must be a finite number > 0")
+    gap = args.gap if args.trim_distance is None else args.trim_distance
+    if not math.isfinite(gap) or gap < 0:
+        parser.error("--gap/--trim-distance must be a finite number >= 0")
     if args.sample_points < 6:
         parser.error("--sample-points must be >= 6")
     if args.smooth_simplify < 0:
