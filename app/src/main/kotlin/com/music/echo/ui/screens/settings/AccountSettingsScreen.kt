@@ -521,7 +521,6 @@ fun AccountSettingsScreen(
                 ***DATASYNC ID*** =$dataSyncId
                 ***ACCOUNT NAME*** =$accountNamePref
                 ***ACCOUNT EMAIL*** =$accountEmail
-                ***ACCOUNT CHANNEL HANDLE*** =$accountChannelHandle
             """
           .trimIndent()
 
@@ -533,7 +532,6 @@ fun AccountSettingsScreen(
           var dataSyncIdValue = ""
           var accountNameValue = ""
           var accountEmailValue = ""
-          var accountChannelHandleValue = ""
 
           data.split("\n").forEach {
             when {
@@ -542,8 +540,6 @@ fun AccountSettingsScreen(
               it.startsWith("***DATASYNC ID*** =") -> dataSyncIdValue = it.substringAfter("=")
               it.startsWith("***ACCOUNT NAME*** =") -> accountNameValue = it.substringAfter("=")
               it.startsWith("***ACCOUNT EMAIL*** =") -> accountEmailValue = it.substringAfter("=")
-              it.startsWith("***ACCOUNT CHANNEL HANDLE*** =") ->
-                accountChannelHandleValue = it.substringAfter("=")
             }
           }
           accountSettingsViewModel.saveTokenAndRestart(
@@ -553,7 +549,7 @@ fun AccountSettingsScreen(
             dataSyncId = dataSyncIdValue,
             accountName = accountNameValue,
             accountEmail = accountEmailValue,
-            accountChannelHandle = accountChannelHandleValue,
+            accountChannelHandle = accountChannelHandle,
           )
         },
         onDismiss = { showTokenEditor = false },

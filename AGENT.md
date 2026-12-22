@@ -220,6 +220,7 @@ widget/         Home-screen widget
   A custom "pure black" dark mode variant is supported.
   Users can override the seed color from settings.
 
+- Startup overlays: do not show welcome/social promotion dialogs on app launch. Social handle and developer support surfaces must remain absent from the app UI unless explicitly requested.
 - `AlbumArtThemeRecoloringKey` is an independent, opt-in Appearance setting
   (default `false`). When enabled, `MainActivity` extracts a theme color from
   the current track artwork only while `PlayerConnection.isEffectivelyPlaying`
