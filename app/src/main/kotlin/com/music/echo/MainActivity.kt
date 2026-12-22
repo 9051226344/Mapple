@@ -879,6 +879,7 @@ class MainActivity : ComponentActivity() {
         val defaultOpenTab = remember {
           dataStore[DefaultOpenTabKey].toEnum(defaultValue = NavigationTab.HOME)
         }
+        val onboardingCompleted = remember { context.dataStore[OnboardingCompletedKey] == true }
         val tabOpenedFromShortcut = remember {
           when (intent?.action) {
             ACTION_SEARCH -> NavigationTab.LIBRARY
@@ -1566,6 +1567,7 @@ class MainActivity : ComponentActivity() {
               if (
                 !showRail &&
                   currentRoute != "update" &&
+                  currentRoute != "welcome" &&
                   currentRoute != "listen_together/chat" &&
                   currentRoute != "ambient_mode" &&
                   currentRoute != "music_flow" &&
@@ -1736,6 +1738,7 @@ class MainActivity : ComponentActivity() {
               } else {
                 if (
                   currentRoute != "update" &&
+                    currentRoute != "welcome" &&
                     currentRoute != "listen_together/chat" &&
                     currentRoute != "ambient_mode" &&
                     currentRoute != "music_flow" &&
@@ -1821,7 +1824,7 @@ class MainActivity : ComponentActivity() {
                   }
                 }
 
-              if (showRail && currentRoute != "update") {
+              if (showRail && currentRoute != "update" && currentRoute != "welcome") {
                 AppNavigationRail(
                   navigationItems = navigationItems,
                   currentRoute = currentRoute,
@@ -1851,11 +1854,15 @@ class MainActivity : ComponentActivity() {
                 NavHost(
                   navController = navController,
                   startDestination =
-                    when (tabOpenedFromShortcut ?: defaultOpenTab) {
-                      NavigationTab.HOME -> Screens.Home
-                      NavigationTab.LIBRARY -> Screens.Library
-                      else -> Screens.Home
-                    }.route,
+                    if (!onboardingCompleted) {
+                      "welcome"
+                    } else {
+                      when (tabOpenedFromShortcut ?: defaultOpenTab) {
+                        NavigationTab.HOME -> Screens.Home
+                        NavigationTab.LIBRARY -> Screens.Library
+                        else -> Screens.Home
+                      }.route
+                    },
                   enterTransition = {
                     val currentRouteIndex = navigationItems.indexOfFirst {
                       it.route == targetState.destination.route

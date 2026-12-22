@@ -655,7 +655,7 @@ fun NavGraphBuilder.navigationBuilder(
 
   composable("update") { UpdateScreen(navController) }
 
-  composable("welcome") { FirstLaunchScreen(navController) }
+  composable("welcome") { PrimaryLoginScreen(navController) }
 
   composable("login") { LoginScreen(navController) }
 

@@ -220,7 +220,8 @@ widget/         Home-screen widget
   A custom "pure black" dark mode variant is supported.
   Users can override the seed color from settings.
 
-- Startup overlays: do not show welcome/social promotion dialogs on app launch. Social handle and developer support surfaces must remain absent from the app UI unless explicitly requested.
+- Startup overlays: do not show welcome or social-promotion dialogs on app launch. A Nothing OS-style sign-in/sign-up preview is the first route when `OnboardingCompletedKey` is unset; it must clearly disclose that account actions are not connected, must not submit or persist entered credentials, and must always allow account-free entry. Social handle and developer support surfaces remain absent unless explicitly requested.
+- Account preview: `ui/screens/PrimaryLoginScreen.kt` owns the visual-only sign-in/sign-up entry. Guest continuation persists `OnboardingCompletedKey` before navigating to Home; completed installs start at the configured tab. Keep this flow account-free until a real account service is explicitly selected.
 - `AlbumArtThemeRecoloringKey` is an independent, opt-in Appearance setting
   (default `false`). When enabled, `MainActivity` extracts a theme color from
   the current track artwork only while `PlayerConnection.isEffectivelyPlaying`
@@ -357,6 +358,7 @@ Run tests with:
 ## CI
 
 - `.github/workflows/android-build.yml` — runs `:core:testDebugUnitTest :app:testUniversalGmsDebugUnitTest` unit tests before assembling APK artifacts.
+- Android CI also compiles `:app:compileUniversalGmsDebugKotlin` explicitly before the unit-test tasks, so first-launch Compose route changes are checked on every run.
 - `.github/workflows/codeql.yml` — static analysis / security scanning.
 
 ## Local Taste Engine

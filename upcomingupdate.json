@@ -1,5 +1,6 @@
 {
   "features": [
+    "Startup: show a Nothing OS-style sign-in/sign-up preview when onboarding is incomplete, with explicit account-free entry; account details are neither sent nor saved",
     "Local Taste Engine: Offline, account-free algorithmic recommendation engine with skip tracking and taste mix generation",
     "Local Taste Engine (Slice 2): Multi-source Last.fm recommendation pipeline (similar tracks, similar artists, top genres) with 1-hour taste snapshot caching and additive scoring bonuses",
     "Local Taste Engine (Slice 3): Genre awareness with additive scoring bonus (+1.0), YouTube taste signals extraction, cross-screen generation status synchronization, and 'From Taste' quick action",
@@ -19,6 +20,7 @@
     "Mix (Beta), Smart Crossmix made real: transitions mixed like a DJ on one audio stream and one sample clock, so beats line up the same on any phone. Automatic style: the songs to come are analyzed ahead (Beat This! beats and bars, phrases, voices), the next song lands on the first beat of a bar, stretched to the same tempo, its drop where the outgoing phrase ends, basslines swapped with EQ, then back to its own tempo and the player takes over on the same sample. Manual styles (Smooth Blend, Bass Swap, Echo Fade, Filter Sweep, Energy Lift, Chill Drop, Tape Stop) and the length preset are rendered by the same engine, beat-aligned where both songs have a beat. Turned on per playlist, album or radio (on its page or in the queue); optional: play next the song that mixes best. Plain crossfade stays a global setting"
   ],
   "bug_fixes": [
+    "Startup: persist guest onboarding completion before leaving the first-launch screen so it does not reopen after relaunch",
     "Firebase: configure com.mapple.music application ID and replace the Google services config",
     "Startup: remove the app-opening welcome popup and developer/social handle surfaces",
     "Settings: remove the account channel handle field from the advanced token editor",

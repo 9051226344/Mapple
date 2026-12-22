@@ -93,6 +93,10 @@ Before adding a brand new UI component, always check `ui/component/` to see if a
 
 **Key Rule:** When working on UI, **look at the existing screens** (like the original Listen Together or Settings screens) and copy their specific visual style, spacing, and modifier chains. Do NOT refactor existing screens to match standard Material 3 unless explicitly requested. Our custom aesthetic takes precedence over M3 guidelines.
 
+## Fresh-install sign-in preview
+
+The first-launch entry screen uses the Nothing OS palette: black canvas, white display text, muted secondary copy, thin charcoal field borders, and a restrained Nothing Red primary action. Sign-in and create-account modes share a compact email/password form; account access is explicitly a UI preview, so entered values stay in memory and are never submitted or persisted. Keep an account-free continuation visible and persist onboarding completion before navigating into the app.
+
 
 ## Music Flow
 

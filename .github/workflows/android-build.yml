@@ -56,6 +56,7 @@ jobs:
       run: |
         chmod +x gradlew
         ./gradlew \
+          :app:compileUniversalGmsDebugKotlin \
           :domain:test \
           :dsp-core:test \
           :metadata:test \
