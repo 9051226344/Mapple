@@ -655,6 +655,8 @@ fun NavGraphBuilder.navigationBuilder(
 
   composable("update") { UpdateScreen(navController) }
 
+  composable("welcome") { FirstLaunchScreen(navController) }
+
   composable("login") { LoginScreen(navController) }
 
   dialog("equalizer") { EqScreen(navController = navController) }

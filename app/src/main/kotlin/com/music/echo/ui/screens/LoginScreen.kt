@@ -123,6 +123,9 @@ fun LoginScreen(navController: NavController) {
           accounts.removeAll { acc -> acc.name == newAccount.name }
           accounts.add(newAccount)
           savedAccountsJson = Json.encodeToString(accounts)
+          context.dataStore.edit { prefs ->
+            prefs[echo.music.iad1tya.constants.OnboardingCompletedKey] = true
+          }
 
           Timber.d("Login: Successfully logged in as ${it.name}, navigating back...")
 
@@ -135,13 +138,15 @@ fun LoginScreen(navController: NavController) {
 
           android.widget.Toast.makeText(
               context,
-              "Logged in as ${it.name}",
+              "Welcome to Mapple Music",
               android.widget.Toast.LENGTH_SHORT,
             )
             .show()
 
-          if (!navController.navigateUp()) {
-            navController.backToMain()
+          navController.navigate("home") {
+            popUpTo("welcome") { inclusive = true }
+            popUpTo("login") { inclusive = true }
+            launchSingleTop = true
           }
         }
         .onFailure { error ->
@@ -179,6 +184,9 @@ fun LoginScreen(navController: NavController) {
           accounts.removeAll { acc -> acc.cookie == innerTubeCookie }
           accounts.add(newAccount)
           savedAccountsJson = Json.encodeToString(accounts)
+          context.dataStore.edit { prefs ->
+            prefs[echo.music.iad1tya.constants.OnboardingCompletedKey] = true
+          }
 
           webView?.apply {
             stopLoading()
@@ -187,8 +195,10 @@ fun LoginScreen(navController: NavController) {
             clearFormData()
           }
 
-          if (!navController.navigateUp()) {
-            navController.backToMain()
+          navController.navigate("home") {
+            popUpTo("welcome") { inclusive = true }
+            popUpTo("login") { inclusive = true }
+            launchSingleTop = true
           }
         }
     }

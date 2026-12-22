@@ -13,7 +13,12 @@
           "package_name": "com.mapple.music"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "862308823415-97q0c0u5vtecp94s6leajf4vkt82o5u5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA_lTKjtVBF9iKptLAODQiT_kZKtj1c0UE"
@@ -21,7 +26,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "862308823415-97q0c0u5vtecp94s6leajf4vkt82o5u5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     },
@@ -32,7 +42,12 @@
           "package_name": "com.mapple.music.debug"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "862308823415-97q0c0u5vtecp94s6leajf4vkt82o5u5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA_lTKjtVBF9iKptLAODQiT_kZKtj1c0UE"
@@ -40,7 +55,41 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "862308823415-97q0c0u5vtecp94s6leajf4vkt82o5u5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:862308823415:android:7c40a67243a272106bf172",
+        "android_client_info": {
+          "package_name": "com.sudipta.mapplemusic"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "862308823415-97q0c0u5vtecp94s6leajf4vkt82o5u5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_lTKjtVBF9iKptLAODQiT_kZKtj1c0UE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "862308823415-97q0c0u5vtecp94s6leajf4vkt82o5u5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
